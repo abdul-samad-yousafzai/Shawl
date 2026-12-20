@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-Dk72oS4N.js";import{t}from"./link---oIIQQH.js";var n=e(),r=()=>(0,n.jsxs)(`div`,{className:`py-32 text-center`,children:[(0,n.jsx)(`h1`,{className:`text-4xl`,children:`Product not found`}),(0,n.jsx)(t,{to:`/shop`,className:`mt-6 inline-block underline`,children:`Back to shop`})]});export{r as notFoundComponent};

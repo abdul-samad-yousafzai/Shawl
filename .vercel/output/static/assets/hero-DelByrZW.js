@@ -1,1 +1,0 @@
-var e=`/assets/hero-DZr_ndOl.jpg`;export{e as t};
