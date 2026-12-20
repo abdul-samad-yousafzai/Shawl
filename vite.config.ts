@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
     env["SUPABASE_PUBLISHABLE_KEY"] ||
     env["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"] ||
     "";
+  const nitroPreset = process.env["VERCEL"] ? "vercel" : "node-server";
 
   if (!process.env["SUPABASE_URL"] && supabaseUrl) process.env["SUPABASE_URL"] = supabaseUrl;
   if (!process.env["SUPABASE_PUBLISHABLE_KEY"] && supabasePublishableKey)
@@ -25,7 +26,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       tanstackStart({ server: { entry: "server" } }),
-      nitro({ preset: "node-server" }),
+      nitro({ preset: nitroPreset }),
       viteReact(),
       tailwindcss(),
     ],
