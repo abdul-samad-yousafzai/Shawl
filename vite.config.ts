@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       tanstackStart({ server: { entry: "server" } }),
-      nitro({ preset: nitroPreset }),
+      nitro({ preset: nitroPreset, noExternals: ["tslib"] }),
       viteReact(),
       tailwindcss(),
     ],
