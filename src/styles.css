@@ -1,0 +1,100 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-sale: var(--sale);
+  --color-announce: var(--announce);
+  --color-announce-foreground: var(--announce-foreground);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+}
+
+:root {
+  --radius: 0.125rem;
+  --background: oklch(0.97 0.008 85);
+  --foreground: oklch(0.17 0 0);
+  --card: oklch(0.985 0.005 85);
+  --card-foreground: oklch(0.17 0 0);
+  --popover: oklch(0.985 0.005 85);
+  --popover-foreground: oklch(0.17 0 0);
+  --primary: oklch(0.17 0 0);
+  --primary-foreground: oklch(0.97 0.008 85);
+  --secondary: oklch(0.91 0.022 80);
+  --secondary-foreground: oklch(0.17 0 0);
+  --muted: oklch(0.93 0.01 80);
+  --muted-foreground: oklch(0.5 0.01 80);
+  --accent: oklch(0.3 0.06 265);
+  --accent-foreground: oklch(0.97 0.008 85);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.97 0 0);
+  --border: oklch(0.86 0.015 80);
+  --input: oklch(0.86 0.015 80);
+  --ring: oklch(0.3 0.06 265);
+  --cream: oklch(0.91 0.022 80);
+  --sale: oklch(0.5 0.17 27);
+  --announce: oklch(0.3 0.06 265);
+  --announce-foreground: oklch(0.97 0.008 85);
+  --btn: oklch(0.17 0 0);
+  --btn-hover: oklch(0.3 0.06 265);
+  --line-1: oklch(0.3 0.06 265);
+  --line-2: oklch(0.82 0.04 80);
+  --line-3: oklch(0.17 0 0);
+  --line-speed: 9s;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+}
+
+@utility color-line {
+  height: var(--line-h, 2px);
+  background: linear-gradient(var(--line-dir, 90deg), var(--line-1), var(--line-2), var(--line-3), var(--line-1));
+  background-size: 300% 100%;
+  animation: line-flow var(--line-speed) linear infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+@keyframes line-flow {
+  from { background-position: 0% 0; }
+  to { background-position: 300% 0; }
+}
