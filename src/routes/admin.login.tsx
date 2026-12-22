@@ -14,7 +14,6 @@ const field =
   "w-full border-b border-foreground/40 bg-transparent py-3 text-sm outline-none focus:border-accent";
 
 function AdminLogin() {
-  const [mode, setMode] = useState<"in" | "up">("in");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
@@ -24,29 +23,16 @@ function AdminLogin() {
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
     setBusy(true);
-    if (mode === "in") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      setBusy(false);
-      if (error) return void toast.error(error.message);
-      navigate({ to: "/admin" });
-      return;
-    }
-
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { emailRedirectTo: `${window.location.origin}/admin` },
-    });
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) return void toast.error(error.message);
-    if (data.session) navigate({ to: "/admin" });
-    else toast.success("Check your email to confirm your account.");
+    navigate({ to: "/admin" });
   }
 
   return (
     <div className="mx-auto max-w-sm px-5 py-24">
       <p className="eyebrow text-muted-foreground">Store administration</p>
-      <h1 className="mt-2 text-5xl">{mode === "in" ? "Admin sign in" : "Create account"}</h1>
+      <h1 className="mt-2 text-5xl">Admin sign in</h1>
       <form onSubmit={submit} className="mt-8 space-y-4">
         <input
           name="email"
@@ -66,15 +52,9 @@ function AdminLogin() {
           className={field}
         />
         <button disabled={busy} className={`${btn} w-full`}>
-          {busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}
+          {busy ? "Please wait…" : "Sign in"}
         </button>
       </form>
-      <button
-        onClick={() => setMode(mode === "in" ? "up" : "in")}
-        className="mt-6 text-sm underline"
-      >
-        {mode === "in" ? "New here? Create an account" : "Already have an account? Sign in"}
-      </button>
     </div>
   );
 }
