@@ -94,6 +94,18 @@
   text-transform: uppercase;
 }
 
+@keyframes announcement-ticker-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.announcement-marquee {
+  animation: announcement-ticker-scroll 44s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-marquee { animation: none; }
+}
+
 @keyframes line-flow {
   from { background-position: 0% 0; }
   to { background-position: 300% 0; }

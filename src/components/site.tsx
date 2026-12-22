@@ -87,8 +87,29 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-background/95 backdrop-blur">
-        <div className="bg-announce py-2 text-center text-announce-foreground eyebrow">
-          {settings.store.announcement}
+        <div
+          role="region"
+          aria-label="Store announcement"
+          className="overflow-hidden bg-announce py-2 text-announce-foreground"
+        >
+          <span className="sr-only">{settings.store.announcement}</span>
+          <div aria-hidden="true" className="announcement-marquee flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center">
+                {Array.from({ length: 8 }, (_, item) => (
+                  <span
+                    key={item}
+                    className="flex shrink-0 items-center gap-8 px-5 sm:gap-10 sm:px-7"
+                  >
+                    <span className="eyebrow whitespace-nowrap text-[0.65rem]">
+                      {settings.store.announcement}
+                    </span>
+                    <span className="h-1 w-1 shrink-0 rotate-45 bg-current/70" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-4">
           <button

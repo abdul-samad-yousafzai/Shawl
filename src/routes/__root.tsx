@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Store — Modern western wear from Pakistan." },
+      { title: "CLOTHING — Modern western wear from Pakistan." },
       { name: "description", content: "Modern western wear from Pakistan." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Store" },
+      { property: "og:site_name", content: "CLOTHING" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg?v=shawl", type: "image/svg+xml" },
     ],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
