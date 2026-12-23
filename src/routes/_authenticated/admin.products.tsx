@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { matchesAdminProductSearch } from "@/lib/admin-product-search";
 import { formatPKR, resolveImage, slugify } from "@/lib/products";
 import { useSettings } from "@/lib/settings";
 import { btn, btnOutline } from "@/components/site";
@@ -48,12 +49,14 @@ function Products() {
   const qc = useQueryClient();
   const categories = useSettings().categories;
   const [edit, setEdit] = useState<Row | null>(null);
+  const [search, setSearch] = useState("");
   const { data = [] } = useQuery({
     queryKey: ["admin", "products"],
     queryFn: async () =>
       (await supabase.from("products").select("*").order("created_at", { ascending: false }))
         .data ?? [],
   });
+  const filteredProducts = data.filter((product) => matchesAdminProductSearch(product, search));
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["admin"] });
     qc.invalidateQueries({ queryKey: ["products"] });
@@ -81,6 +84,16 @@ function Products() {
           Add product
         </button>
       </div>
+      <label className="mt-6 block text-xs">
+        Search products
+        <input
+          type="search"
+          className={`${input} mt-1`}
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search by name, product code, or SKU"
+        />
+      </label>
       {edit && (
         <Editor
           row={edit}
@@ -91,33 +104,39 @@ function Products() {
           }}
         />
       )}
-      <div className="mt-6 divide-y border bg-card">
-        {data.map((p) => (
-          <div
-            key={p.id}
-            className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-4 p-3 text-sm"
-          >
-            <img src={resolveImage(p.image)} alt="" className="h-16 w-12 bg-muted object-cover" />
-            <div className="min-w-0">
-              <p className="truncate">
-                {p.name}{" "}
-                {!p.active && <span className="text-xs text-muted-foreground">(hidden)</span>}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {p.product_code} · {p.category} · {formatPKR(p.sale_price ?? p.price)} · stock{" "}
-                {p.stock}
-              </p>
+      <div className="mt-4 divide-y border bg-card">
+        {filteredProducts.length === 0 ? (
+          <p className="p-6 text-center text-sm text-muted-foreground">
+            {search.trim() ? "No products match your search." : "No products yet."}
+          </p>
+        ) : (
+          filteredProducts.map((p) => (
+            <div
+              key={p.id}
+              className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-4 p-3 text-sm"
+            >
+              <img src={resolveImage(p.image)} alt="" className="h-16 w-12 bg-muted object-cover" />
+              <div className="min-w-0">
+                <p className="truncate">
+                  {p.name}{" "}
+                  {!p.active && <span className="text-xs text-muted-foreground">(hidden)</span>}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {p.product_code} · {p.category} · {formatPKR(p.sale_price ?? p.price)} · stock{" "}
+                  {p.stock}
+                </p>
+              </div>
+              <div className="flex gap-3 text-xs">
+                <button onClick={() => setEdit(p)} className="underline">
+                  Edit
+                </button>
+                <button onClick={() => remove(p.id)} className="text-destructive">
+                  Delete
+                </button>
+              </div>
             </div>
-            <div className="flex gap-3 text-xs">
-              <button onClick={() => setEdit(p)} className="underline">
-                Edit
-              </button>
-              <button onClick={() => remove(p.id)} className="text-destructive">
-                Delete
-              </button>
-            </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );
@@ -285,10 +304,14 @@ function Editor({ row, onClose, onSaved }: { row: Row; onClose: () => void; onSa
             className={input}
             value={r.colors.join(", ")}
             onChange={(e) =>
-              set(
-                "colors",
-                [...new Set(e.target.value.split(",").map((color) => color.trim()).filter(Boolean))],
-              )
+              set("colors", [
+                ...new Set(
+                  e.target.value
+                    .split(",")
+                    .map((color) => color.trim())
+                    .filter(Boolean),
+                ),
+              ])
             }
           />
         </label>

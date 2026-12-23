@@ -21,7 +21,7 @@ SITE_URL=https://your-store.example
 
 The `VITE_` variables are used by the browser client. The unprefixed Supabase variables are used by server-side functions and the sitemap. Set `SITE_URL` to the canonical public URL of the deployed store.
 
-Apply the SQL migrations in `supabase/migrations` to the existing database before using database-generated order and product codes, color-aware order snapshots, payment controls, and image uploads. They preserve existing store data and order items; image uploads reuse the `products` bucket, which is created only if absent. The order migration only corrects duplicate order codes if any exist. Keep Supabase Row Level Security enabled; admin access is controlled by the `user_roles` table and the `has_role` function.
+Apply the SQL migrations in `supabase/migrations` to the existing database before using database-generated order and product codes, color-aware order snapshots, payment controls, and image uploads. The short-product-codes migration assigns unique `SKU-####` codes to products and configures the database to generate short codes for new products; it does not change order snapshots. Migrations preserve other store data and order items; image uploads reuse the `products` bucket, which is created only if absent. The order migration only corrects duplicate order codes if any exist. Keep Supabase Row Level Security enabled; admin access is controlled by the `user_roles` table and the `has_role` function.
 
 ## Run and deploy
 
